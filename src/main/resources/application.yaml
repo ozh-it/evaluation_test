@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: evaluation_test
+
+
+client:
+  nasa:
+    endpoint: "https://api.nasa.gov"
+  aviation-center-weather:
+    endpoint: ""
