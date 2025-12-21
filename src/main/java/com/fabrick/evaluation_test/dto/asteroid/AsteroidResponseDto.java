@@ -8,6 +8,7 @@ import java.time.LocalDate;
 public class AsteroidResponseDto {
 
     private String fromPlanet;
-    private LocalDate toPlanet;
     private LocalDate fromDate;
+    private String toPlanet;
+    private LocalDate toDate;
 }
