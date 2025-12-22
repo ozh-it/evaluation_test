@@ -5,9 +5,16 @@ spring:
 logging:
   level:
     com.fabrick: DEBUG
+    org.zalando.logbook: TRACE
+
+logbook:
+  strategy: default
+  minimum-status: 200
+  format:
+    style: http
 
 client:
   nasa:
     endpoint: "https://api.nasa.gov"
-  aviation-center-weather:
-    endpoint: ""
+  awc:
+    endpoint: "https://aviationweather.gov"

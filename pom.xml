@@ -52,6 +52,11 @@
             <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
             <version>3.0.0</version>
         </dependency>
+        <dependency>
+            <groupId>org.zalando</groupId>
+            <artifactId>logbook-spring-webflux</artifactId>
+            <version>4.0.0-RC.1</version>
+        </dependency>
     </dependencies>
 
 	<build>
