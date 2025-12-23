@@ -13,7 +13,7 @@ lo status o valori di header.
 http://localhost:8080/webjars/swagger-ui/index.html
 
 ## Log
-Si potrebbe usare logbook per loggare request e response di ogni chiamata.
+Viene usato logbook in combinazione con logback
 
 ## Git
 solo main
