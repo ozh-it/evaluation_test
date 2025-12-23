@@ -2,12 +2,14 @@ package com.fabrick.evaluation_test;
 
 import com.fabrick.evaluation_test.client.AwcClient;
 import com.fabrick.evaluation_test.client.NasaClient;
+import com.fabrick.evaluation_test.dto.airport.AirportDto;
 import com.fabrick.evaluation_test.dto.airport.StationDto;
 import com.fabrick.evaluation_test.dto.asteroid.AsteroidResponseDto;
 import com.fabrick.evaluation_test.dto.awc.AirportResponseDto;
 import com.fabrick.evaluation_test.dto.awc.StationInfoResponseDto;
 import com.fabrick.evaluation_test.dto.nasa.CloseApproachDataDto;
 import com.fabrick.evaluation_test.dto.nasa.NasaAsteroidDto;
+import com.fabrick.evaluation_test.mapper.AirportMapper;
 import com.fabrick.evaluation_test.mapper.StationMapper;
 import com.fabrick.evaluation_test.service.AirportAndStationService;
 import com.fabrick.evaluation_test.service.AsteroidsService;
@@ -41,6 +43,9 @@ class ServiceTests {
 
     @Mock
     private StationMapper stationMapper;
+
+    @Mock
+    private AirportMapper airportMapper;
 
     @InjectMocks
     private AirportAndStationService airportAndStationService;
@@ -119,6 +124,48 @@ class ServiceTests {
         StepVerifier.create(result)
                 .expectErrorMatches(throwable -> throwable instanceof Exception &&
                         throwable.getMessage().contains("No airport found"))
+                .verify();
+    }
+
+    @Test
+    void testGetAirportByStationIdAndDistance_Success() {
+        String stationId = "TEST_STATION";
+        Double closestBy = 10.0;
+
+        StationInfoResponseDto stationInfo = new StationInfoResponseDto();
+        stationInfo.setId(stationId);
+        stationInfo.setLat(10.0);
+        stationInfo.setLon(20.0);
+
+        AirportResponseDto airportResponse = new AirportResponseDto();
+        airportResponse.setId("AIRPORT_1");
+
+        AirportDto airportDto = new AirportDto();
+        airportDto.setId("AIRPORT_1");
+
+        when(awcClient.getStationId(stationId)).thenReturn(Mono.just(List.of(stationInfo)));
+        when(awcClient.getAirportByBoundingBox(anyString())).thenReturn(Flux.just(airportResponse));
+        when(airportMapper.responseToDto(airportResponse)).thenReturn(airportDto);
+
+        Flux<AirportDto> result = airportAndStationService.getAirportByStationIdAndDistance(stationId, closestBy);
+
+        StepVerifier.create(result)
+                .expectNext(airportDto)
+                .verifyComplete();
+    }
+
+    @Test
+    void testGetAirportByStationIdAndDistance_StationNotFound() {
+        String stationId = "TEST_STATION";
+        Double closestBy = 10.0;
+
+        when(awcClient.getStationId(stationId)).thenReturn(Mono.just(Collections.emptyList()));
+
+        Flux<AirportDto> result = airportAndStationService.getAirportByStationIdAndDistance(stationId, closestBy);
+
+        StepVerifier.create(result)
+                .expectErrorMatches(throwable -> throwable instanceof Exception &&
+                        throwable.getMessage().contains("No station found"))
                 .verify();
     }
 }

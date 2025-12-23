@@ -1,5 +1,6 @@
 package com.fabrick.evaluation_test;
 
+import com.fabrick.evaluation_test.dto.airport.AirportDto;
 import com.fabrick.evaluation_test.dto.airport.StationDto;
 import com.fabrick.evaluation_test.dto.asteroid.AsteroidResponseDto;
 import com.fabrick.evaluation_test.service.AirportAndStationService;
@@ -103,6 +104,27 @@ class ControllersTests {
 				.exchange()
 				.expectStatus().isOk()
 				.expectBodyList(StationDto.class)
+				.hasSize(1);
+	}
+
+	@Test
+	void testGetStationAirports() {
+		String stationId = "KMCI";
+		AirportDto airport = new AirportDto();
+		airport.setId("A-0001");
+		airport.setName("Airport 1");
+
+		when(airportAndStationService.getAirportByStationIdAndDistance(eq(stationId), any()))
+				.thenReturn(Flux.just(airport));
+
+		webTestClient.get()
+				.uri(uriBuilder -> uriBuilder
+						.path(Constants.API_BASE_PATH_V1 + "stations/{stationId}/airports")
+						.build(stationId))
+				.accept(MediaType.APPLICATION_JSON)
+				.exchange()
+				.expectStatus().isOk()
+				.expectBodyList(AirportDto.class)
 				.hasSize(1);
 	}
 }
