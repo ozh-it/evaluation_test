@@ -96,7 +96,7 @@ class ServiceTests {
         StationInfoResponseDto stationInfo = new StationInfoResponseDto();
         StationDto stationDto = new StationDto();
 
-        when(awcClient.getAirportId(airportId)).thenReturn(Mono.just(List.of(airport)));
+        when(awcClient.getAirportById(airportId)).thenReturn(Mono.just(List.of(airport)));
         when(awcClient.getStationsByBoundingBox(anyString())).thenReturn(Flux.just(stationInfo));
         when(stationMapper.responseToDto(stationInfo)).thenReturn(stationDto);
 
@@ -112,7 +112,7 @@ class ServiceTests {
         String airportId = "TEST";
         Double closestBy = 10.0;
 
-        when(awcClient.getAirportId(airportId)).thenReturn(Mono.just(Collections.emptyList()));
+        when(awcClient.getAirportById(airportId)).thenReturn(Mono.just(Collections.emptyList()));
 
         Flux<StationDto> result = airportAndStationService.getStationsByAirportsIdAndDistance(airportId, closestBy);
 
