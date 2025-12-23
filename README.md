@@ -1,52 +1,58 @@
 # Read me
-In questo file sono riportati alcuni accorgimenti, scelte tecniche 
-e relative motivazioni, in modo da avere un'overview generale
-sulla struttura del progetto e del perche' di alcuni costrutti/scelte fatte.
+
+This file contains some details, technical choices and related motivations, in order to provide a general overview of the project structure and the reasons behind some constructs/choices made.
 
 ## Spring Reactive (Webflux lib)
-L'intera applicazione e' sviluppata in maniera reattiva non bloccante.
-Nei controller vengono ritorni direttamente i Mono o Flux, non servono i 
-RestEntity in questo caso, essendo che non dobbiamo modificare esplicitamente 
-lo status o valori di header.
+
+The entire application is developed in a non-blocking reactive manner.
+In the controllers, `Mono` or `Flux` are returned directly; `RestEntity` are not needed in this case, as we do not need to explicitly modify the status or header values.
 
 ## Swagger
-http://localhost:8080/webjars/swagger-ui/index.html
+
+Swagger link: [Swagger UI](http://localhost:8080/webjars/swagger-ui/index.html)
 
 ## Log
-Viene usato logbook in combinazione con logback
+
+`logbook` is used in combination with `logback`.
 
 ## Git
-solo main
+
+Only `main` in this case, in a real project we can use some branch strategy (e.g. git-flow).
 
 ## Dto/Mapping
-Mappiamo solo il necessario nei dto, il resto viene ignorato volutamente.
+
+We map only what is necessary in the DTOs; the rest is intentionally ignored. 
+All the mapper are written using the library `mapstruct`
 
 ## Security
-non era richiesta, tutte le API sono libere
+
+It was not required; all APIs are open in this case.
 
 ## Date formatting
-Tutte le date sono formattate automaticamente in "YYYY-MM-DD", essendo il formato predefinito per LocalDate.
+
+All dates are automatically formatted in `YYYY-MM-DD`, being the default format for `LocalDate`.
 
 ## Properties
-Viene utilizzato solo profilo di default, di conseguenza tutte le properties sono
-riportate nel file application.yaml, senza l'utilizzo di eventuali application-{env}.yaml.
 
-## Cahe/db
-viene utilizzata la cache per il mantenimento dei dati
-ovviamente in manienra non persistente, come ottimizzazione
-dei calcoli (manteniamo in cache per un certo periodo, 
-recuperando direttamente il risultato senza ricalcolo).
-Qui viene utilizzata la cache in memory di Spring, si potrebbe usare un redis in un caso reale. 
+Only the default profile is used, consequently all properties are reported in the `application.yaml` file, without the use of any `application-{env}.yaml`.
+
+## Cache/DB
+
+Cache is used for data maintenance, obviously in a non-persistent manner, as optimization of calculations (we keep in cache for a certain period, retrieving the result directly without recalculation).
+Here, Spring's in-memory cache is used, but Redis could be used in a real case.
 
 ## Test
-XXXXXX
+
+Tests are unit tests in the appropriate test classes.
 
 ## Client
-autogenerazione con openApi
+
+Auto-generation with OpenAPI.
 
 ## Task 1
-AsteroidsPathController.java
+
+`AsteroidsPathController.java`
 
 ## Task 2
-AirportsAndStationsController
 
+`AirportsAndStationsController`
