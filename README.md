@@ -43,11 +43,8 @@ Here, Spring's in-memory cache is used, but Redis could be used in a real case.
 
 ## Test
 
-Tests are unit tests in the appropriate test classes.
-
-## Client
-
-Auto-generation with OpenAPI.
+Tests are unit tests in the appropriate test classes, also with the support of AI tools for generation. 
+Test classes are split into Controller and Service classes.
 
 ## Task 1
 
