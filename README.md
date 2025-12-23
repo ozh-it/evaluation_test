@@ -53,3 +53,5 @@ Test classes are split into Controller and Service classes.
 ## Task 2
 
 `AirportsAndStationsController`
+<br>**IMPORTANT** : `awc` services return always 0 result with "too specific" latitude/longitude.
+<br>We have to use 0.1 in order to retrieve the element in same position
